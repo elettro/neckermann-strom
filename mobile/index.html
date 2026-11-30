@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Neckermann Strom: Konzept für eine Handy-App mit Strompreis, Zählerstand, Umzug und Service.">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="theme-color" content="#053c2b">
+<title>Mobile UX | Neckermann Strom</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+<header class="site-header"><nav class="nav shell" aria-label="Primary navigation"><a class="brand" href="../" aria-label="Neckermann Strom home"><img src="../assets/neckermann-strom-logo.webp" alt="Neckermann Strom"></a><div class="nav-links"><a href="../">Brand Hub</a><a href="../#logos">Logos</a><a href="../footer/">Footer Gallery</a><a href="../contest/">Contest Planning</a><a href="../instant-winner/">Instant Winner</a><a href="../kaffee/">Kaffee</a><a href="../promo-cards/">Promo Cards</a><a href="./" aria-current="page">Mobile UX</a></div></nav></header>
+<main>
+<section class="gallery-hero"><div class="shell">
+  <a class="back" href="../">← Zurück zum Brand Hub</a>
+  <h1>Mobile UX</h1>
+  <p>Acht iPhone-Screens für eine Neckermann-Strom-App: dynamischer Strompreis, Zählerstand per Foto, Umzug, Vertrag und Service. Alles ist klickbar. Wählen Sie Stunden im Preischart, schalten Sie Hinweise ein oder wechseln Sie über die untere Leiste zwischen den Screens.</p>
+  <nav class="mx-jump" aria-label="Abschnitte"><a href="#kern">Kernfluss</a><a href="#service">Service</a><a href="#offen">Annahmen und Fragen</a></nav>
+</div></section>
+<div class="shell mx-wrap">
+<section class="mx-block" id="kern"><div class="mx-head"><div class="mx-kick">Kernfluss</div><h2>Anmelden, Preis, Mitteilung</h2><p>Die App dreht sich um den dynamischen Stromtarif: Wann ist der Strom günstig? Dazu kommen Mitteilungen und Widgets, die nur eine App liefern kann.</p></div><div class="mx-row"><figure class="mx-screen" id="s-Main"><div class="mx-phone" lang="de"><div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#f4f8f5;color:#10281f;font-family:Inter,system-ui,sans-serif;overflow:hidden">
+  <div style="background:#053c2b;padding:56px 28px 36px;color:#fff">
+    <img src="../assets/logos/neckermann-strom-logo-white-1200w.png" alt="Neckermann Strom" style="display:block;width:200px;height:auto">
+    <h1 style="margin:28px 0 0;font-size:32px;line-height:1.1;font-weight:800;letter-spacing:-.01em">Energie, die zu deinem Leben passt.</h1>
+    <p style="margin:10px 0 0;font-size:15px;line-height:1.45;opacity:.85">Dein Strom, dein Preis, dein Zählerstand. Alles in einer App.</p>
+  </div>
+
+  <div style="flex:1;padding:24px 28px 0;display:flex;flex-direction:column;min-height:0">
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Kundennummer
+      <input type="text" inputmode="numeric" placeholder="[Kundennummer]" style="height:50px;box-sizing:border-box;border-radius:12px;border:1.5px solid #b3c5b9;background:#fff;padding:0 14px;font:400 16px Inter,system-ui,sans-serif;color:#10281f">
+      <span style="font-size:12px;font-weight:400;color:#607168">Steht auf deiner Auftragsbestätigung und deiner Rechnung.</span>
+    </label>
+    <label style="margin-top:12px;display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Passwort
+      <input type="password" style="height:50px;box-sizing:border-box;border-radius:12px;border:1.5px solid #b3c5b9;background:#fff;padding:0 14px;font:400 16px Inter,system-ui,sans-serif;color:#10281f">
+    </label>
+    <a href="#s-Service" style="align-self:flex-start;margin-top:6px;padding:10px 0;font-size:14px;font-weight:600;text-decoration:none">Erstlogin oder Passwort vergessen?</a>
+
+    <a href="#s-Start" style="margin-top:6px;height:54px;border-radius:14px;background:#91cf31;color:#053c2b;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;text-decoration:none">Anmelden</a>
+    <a href="#s-Start" style="margin-top:10px;height:54px;border-radius:14px;border:1.5px solid #053c2b;color:#053c2b;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:600;text-decoration:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M9 10v1M15 10v1M12 10v4h-1M9 16c1.7 1.3 4.3 1.3 6 0"/></svg>Mit Face ID anmelden</a>
+
+    <div style="margin-top:auto;padding:0 0 28px;text-align:center;font-size:14px;color:#607168">
+      Noch kein Kunde? <a href="#s-Preise" style="font-weight:700;text-decoration:none">Preis berechnen</a>
+    </div>
+  </div>
+</div></div><figcaption>1 Anmelden</figcaption></figure><figure class="mx-screen" id="s-Start"><div class="mx-phone" lang="de"><div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#f4f8f5;color:#10281f;font-family:Inter,system-ui,sans-serif;overflow:hidden">
+  <div style="flex:1;display:flex;flex-direction:column;min-height:0">
+    <div style="background:#053c2b;color:#fff;padding:28px 24px 64px">
+      <div style="font-size:14px;opacity:.85">Hallo [Vorname]</div>
+      <div style="margin-top:2px;font-size:13px;opacity:.7">Kundennummer [Kundennummer]</div>
+    </div>
+
+    <div style="margin:-44px 20px 0;background:#fff;border-radius:20px;padding:18px 18px 14px;box-shadow:0 6px 20px rgba(14,39,64,.12)">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div>
+          <div style="font-size:13px;font-weight:600;color:#607168">Strompreis jetzt</div>
+          <div style="margin-top:2px;font-size:34px;font-weight:800;letter-spacing:-.01em;line-height:1.1">[XX,X] <span style="font-size:15px;font-weight:600;color:#607168">ct/kWh</span></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;background:#DFF1E7;color:#14573A;border-radius:14px;padding:5px 10px;font-size:13px;font-weight:700"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Günstig</div>
+      </div>
+      <div style="margin-top:2px;font-size:13px;color:#607168">Noch bis [HH:MM] Uhr</div>
+      <div role="img" aria-label="Preisverlauf heute, Beispieldaten" style="margin-top:12px;height:64px;display:flex;align-items:flex-end;gap:3px">
+        <div style="flex:1;border-radius:2px;height:27px;background:#b3c5b9"></div><div style="flex:1;border-radius:2px;height:24px;background:#43b02a"></div><div style="flex:1;border-radius:2px;height:22px;background:#43b02a"></div><div style="flex:1;border-radius:2px;height:20px;background:#43b02a"></div><div style="flex:1;border-radius:2px;height:20px;background:#43b02a"></div><div style="flex:1;border-radius:2px;height:24px;background:#43b02a"></div><div style="flex:1;border-radius:2px;height:33px;background:#b3c5b9"></div><div style="flex:1;border-radius:2px;height:45px;background:#b3c5b9"></div><div style="flex:1;border-radius:2px;height:51px;background:#b3c5b9"></div><div style="flex:1;border-radius:2px;height:43px;background:#b3c5b9"></div><div style="flex:1;border-radius:2px;height:35px;background:#b3c5b9"></div><div style="flex:1;border-radius:2px;height:29px;background:#b3c5b9"></div><div style="flex:1;border-radius:2px;height:25px;background:#43b02a"></div><div style="flex:1;border-radius:2px;height:24px;background:#053c2b"></div><div style="flex:1;border-radius:2px;height:25px;background:#43b02a"></div><div style="flex:1;border-radius:2px;height:31px;background:#b3c5b9"></div><div style="flex:1;border-radius:2px;height:43px;background:#b3c5b9"></div><div style="flex:1;border-radius:2px;height:57px;background:#b3c5b9"></div><div style="flex:1;border-radius:2px;height:63px;background:#b3c5b9"></div><div style="flex:1;border-radius:2px;height:55px;background:#b3c5b9"></div><div style="flex:1;border-radius:2px;height:45px;background:#b3c5b9"></div><div style="flex:1;border-radius:2px;height:37px;background:#b3c5b9"></div><div style="flex:1;border-radius:2px;height:31px;background:#b3c5b9"></div><div style="flex:1;border-radius:2px;height:29px;background:#b3c5b9"></div>
+      </div>
+      <div style="margin-top:4px;display:flex;justify-content:space-between;font-size:11px;color:#607168"><span>0 Uhr</span><span>12 Uhr</span><span>24 Uhr</span></div>
+      <a href="#s-Preise" style="margin-top:8px;display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:15px;font-weight:700;text-decoration:none">Preis heute ansehen<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+    </div>
+
+    <div style="padding:16px 20px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+      <a href="#s-Zaehler" style="min-height:92px;box-sizing:border-box;background:#fff;border:1px solid #dfe8e2;border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:#10281f"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#053c2b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10v4M11 10v4M15 10v4"/></svg><span style="font-size:15px;font-weight:700">Zählerstand melden</span></a>
+      <a href="#s-Umzug" style="min-height:92px;box-sizing:border-box;background:#fff;border:1px solid #dfe8e2;border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:#10281f"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#053c2b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg><span style="font-size:15px;font-weight:700">Umzug mitteilen</span></a>
+      <a href="#s-Service" style="min-height:92px;box-sizing:border-box;background:#fff;border:1px solid #dfe8e2;border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:#10281f"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#053c2b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span style="font-size:15px;font-weight:700">Rückruf anfordern</span></a>
+      <a href="#s-Service" style="min-height:92px;box-sizing:border-box;background:#fff;border:1px solid #dfe8e2;border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:#10281f"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#053c2b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M18 8v6M15 11h6"/></svg><span style="font-size:15px;font-weight:700">Freunde werben</span></a>
+    </div>
+
+    <a href="#s-Vertrag" style="margin:12px 20px 0;display:flex;align-items:center;gap:12px;background:#ecf7dc;border-radius:14px;padding:12px 16px;text-decoration:none;color:#10281f">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#053c2b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+      <div style="flex:1;font-size:14px;line-height:1.35"><span style="font-weight:700">Nächster Abschlag:</span> [XX,XX] € am [TT.MM.]</div>
+    </a>
+  </div>
+
+  <nav aria-label="Hauptmenü" style="height:84px;box-sizing:border-box;border-top:1px solid #dfe8e2;background:#fff;display:flex;padding-bottom:20px">
+    <a href="#s-Start" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:9px;border-top:3px solid #91cf31;margin-top:-1px;font:700 11px Inter,system-ui,sans-serif;color:#053c2b;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Start</a>
+    <a href="#s-Preise" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#607168;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>Preis</a>
+    <a href="#s-Vertrag" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#607168;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>Vertrag</a>
+    <a href="#s-Service" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#607168;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Service</a>
+  </nav>
+</div></div><figcaption>2 Start</figcaption></figure><figure class="mx-screen" id="s-Preise"><div class="mx-phone" lang="de"><div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#f4f8f5;color:#10281f;font-family:Inter,system-ui,sans-serif;overflow:hidden">
+  <div style="flex:1;padding:28px 20px 0;display:flex;flex-direction:column;min-height:0">
+    <h1 style="margin:0;font-size:30px;font-weight:800;letter-spacing:-.01em">Preis heute</h1>
+    <p style="margin:4px 0 0;font-size:14px;color:#607168">Dein Tarif folgt dem Strompreis an der Börse. Wähle eine Stunde.</p>
+
+    <div style="margin-top:14px;background:#fff;border-radius:20px;padding:16px 16px 12px;border:1px solid #dfe8e2">
+      <div style="display:flex;align-items:center;gap:8px">
+        <button type="button" data-role="prev" aria-label="Eine Stunde früher" style="width:44px;height:44px;border-radius:12px;border:1.5px solid #b3c5b9;background:#fff;color:#053c2b;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div style="flex:1;text-align:center" aria-live="polite">
+          <div style="font-size:13px;font-weight:600;color:#607168" data-role="hour">13:00 bis 14:00 Uhr</div>
+          <div style="font-size:26px;font-weight:800;line-height:1.15">[XX,X] <span style="font-size:14px;font-weight:600;color:#607168">ct/kWh</span></div>
+          <div data-role="level" style="margin-top:2px;font-size:13px;font-weight:700;color:#14573A">Sehr günstig</div>
+        </div>
+        <button type="button" data-role="next" aria-label="Eine Stunde später" style="width:44px;height:44px;border-radius:12px;border:1.5px solid #b3c5b9;background:#fff;color:#053c2b;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div role="group" aria-label="Preis je Stunde, Beispieldaten" style="margin-top:14px;height:130px;display:flex;align-items:flex-end;gap:3px">
+        <button type="button" data-role="bar" data-hour="0" aria-label="00 Uhr, Günstig" aria-pressed="false" style="flex:1;padding:0;border:0;border-radius:3px;cursor:pointer;height:55px;background:#b3c5b9"></button><button type="button" data-role="bar" data-hour="1" aria-label="01 Uhr, Sehr günstig" aria-pressed="false" style="flex:1;padding:0;border:0;border-radius:3px;cursor:pointer;height:47px;background:#43b02a"></button><button type="button" data-role="bar" data-hour="2" aria-label="02 Uhr, Sehr günstig" aria-pressed="false" style="flex:1;padding:0;border:0;border-radius:3px;cursor:pointer;height:43px;background:#43b02a"></button><button type="button" data-role="bar" data-hour="3" aria-label="03 Uhr, Sehr günstig" aria-pressed="false" style="flex:1;padding:0;border:0;border-radius:3px;cursor:pointer;height:39px;background:#43b02a"></button><button type="button" data-role="bar" data-hour="4" aria-label="04 Uhr, Sehr günstig" aria-pressed="false" style="flex:1;padding:0;border:0;border-radius:3px;cursor:pointer;height:39px;background:#43b02a"></button><button type="button" data-role="bar" data-hour="5" aria-label="05 Uhr, Sehr günstig" aria-pressed="false" style="flex:1;padding:0;border:0;border-radius:3px;cursor:pointer;height:47px;background:#43b02a"></button><button type="button" data-role="bar" data-hour="6" aria-label="06 Uhr, Günstig" aria-pressed="false" style="flex:1;padding:0;border:0;border-radius:3px;cursor:pointer;height:66px;background:#b3c5b9"></button><button type="button" data-role="bar" data-hour="7" aria-label="07 Uhr, Mittel" aria-pressed="false" style="flex:1;padding:0;border:0;border-radius:3px;cursor:pointer;height:90px;background:#b3c5b9"></button><button type="button" data-role="bar" data-hour="8" aria-label="08 Uhr, Teuer" aria-pressed="false" style="flex:1;padding:0;border:0;border-radius:3px;cursor:pointer;height:101px;background:#b3c5b9"></button><button type="button" data-role="bar" data-hour="9" aria-label="09 Uhr, Mittel" aria-pressed="false" style="flex:1;padding:0;border:0;border-radius:3px;cursor:pointer;height:86px;background:#b3c5b9"></button><button type="button" data-role="bar" data-hour="10" aria-label="10 Uhr, Mittel" aria-pressed="false" style="flex:1;padding:0;border:0;border-radius:3px;cursor:pointer;height:70px;background:#b3c5b9"></button><button type="button" data-role="bar" data-hour="11" aria-label="11 Uhr, Günstig" aria-pressed="false" style="flex:1;padding:0;border:0;border-radius:3px;cursor:pointer;height:58px;background:#b3c5b9"></button><button type="button" data-role="bar" data-hour="12" aria-label="12 Uhr, Sehr günstig" aria-pressed="false" style="flex:1;padding:0;border:0;border-radius:3px;cursor:pointer;height:51px;background:#43b02a"></button><button type="button" data-role="bar" data-hour="13" aria-label="13 Uhr, Sehr günstig" aria-pressed="true" style="flex:1;padding:0;border:0;border-radius:3px;cursor:pointer;height:47px;background:#053c2b"></button><button type="button" data-role="bar" data-hour="14" aria-label="14 Uhr, Sehr günstig" aria-pressed="false" style="flex:1;padding:0;border:0;border-radius:3px;cursor:pointer;height:51px;background:#43b02a"></button><button type="button" data-role="bar" data-hour="15" aria-label="15 Uhr, Günstig" aria-pressed="false" style="flex:1;padding:0;border:0;border-radius:3px;cursor:pointer;height:62px;background:#b3c5b9"></button><button type="button" data-role="bar" data-hour="16" aria-label="16 Uhr, Mittel" aria-pressed="false" style="flex:1;padding:0;border:0;border-radius:3px;cursor:pointer;height:86px;background:#b3c5b9"></button><button type="button" data-role="bar" data-hour="17" aria-label="17 Uhr, Teuer" aria-pressed="false" style="flex:1;padding:0;border:0;border-radius:3px;cursor:pointer;height:113px;background:#b3c5b9"></button><button type="button" data-role="bar" data-hour="18" aria-label="18 Uhr, Teuer" aria-pressed="false" style="flex:1;padding:0;border:0;border-radius:3px;cursor:pointer;height:125px;background:#b3c5b9"></button><button type="button" data-role="bar" data-hour="19" aria-label="19 Uhr, Teuer" aria-pressed="false" style="flex:1;padding:0;border:0;border-radius:3px;cursor:pointer;height:109px;background:#b3c5b9"></button><button type="button" data-role="bar" data-hour="20" aria-label="20 Uhr, Mittel" aria-pressed="false" style="flex:1;padding:0;border:0;border-radius:3px;cursor:pointer;height:90px;background:#b3c5b9"></button><button type="button" data-role="bar" data-hour="21" aria-label="21 Uhr, Mittel" aria-pressed="false" style="flex:1;padding:0;border:0;border-radius:3px;cursor:pointer;height:74px;background:#b3c5b9"></button><button type="button" data-role="bar" data-hour="22" aria-label="22 Uhr, Günstig" aria-pressed="false" style="flex:1;padding:0;border:0;border-radius:3px;cursor:pointer;height:62px;background:#b3c5b9"></button><button type="button" data-role="bar" data-hour="23" aria-label="23 Uhr, Günstig" aria-pressed="false" style="flex:1;padding:0;border:0;border-radius:3px;cursor:pointer;height:58px;background:#b3c5b9"></button>
+      </div>
+      <div style="margin-top:4px;display:flex;justify-content:space-between;font-size:11px;color:#607168"><span>0</span><span>6</span><span>12</span><span>18</span><span>24 Uhr</span></div>
+      <div style="margin-top:8px;font-size:11px;color:#607168">Beispieldaten. Hier stehen später die echten Preise.</div>
+    </div>
+
+    <div style="margin-top:12px;background:#DFF1E7;border-radius:14px;padding:12px 16px;display:flex;gap:10px;align-items:center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14573A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <div style="font-size:14px;line-height:1.4;color:#14573A"><span style="font-weight:700">Günstigstes Fenster heute:</span> [HH:00] bis [HH:00] Uhr. Gut für Waschmaschine, Geschirrspüler und E-Auto.</div>
+    </div>
+
+    <div style="margin-top:12px;display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #dfe8e2;border-radius:14px;padding:12px 16px">
+      <div style="flex:1;font-size:14px;line-height:1.35"><span style="font-weight:700">Sag mir Bescheid</span>, wenn der Strom günstig ist</div>
+      <button type="button" role="switch" aria-checked="true" data-role="notify" aria-label="Benachrichtigung bei günstigem Strom" style="position:relative;width:52px;height:32px;flex:none;border-radius:16px;border:0;cursor:pointer;background:#053c2b"><span style="position:absolute;top:3px;left:23px;width:26px;height:26px;border-radius:50%;background:#fff"></span></button>
+    </div>
+  </div>
+
+  <nav aria-label="Hauptmenü" style="height:84px;box-sizing:border-box;border-top:1px solid #dfe8e2;background:#fff;display:flex;padding-bottom:20px">
+    <a href="#s-Start" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#607168;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Start</a>
+    <a href="#s-Preise" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:9px;border-top:3px solid #91cf31;margin-top:-1px;font:700 11px Inter,system-ui,sans-serif;color:#053c2b;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>Preis</a>
+    <a href="#s-Vertrag" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#607168;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>Vertrag</a>
+    <a href="#s-Service" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#607168;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Service</a>
+  </nav>
+</div></div><figcaption>3 Preis heute</figcaption></figure><figure class="mx-screen" id="s-Widget"><div class="mx-phone" lang="de"><div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;padding:48px 20px 0;background:#cfe0d4;color:#10281f;font-family:Inter,system-ui,sans-serif;overflow:hidden">
+  <div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1e3a2d">Mitteilung auf dem Sperrbildschirm</div>
+  <div style="background:#f4f8f5;border-radius:20px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start">
+    <div style="width:38px;height:38px;border-radius:9px;background:#053c2b;flex:none;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="#91cf31" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg></div>
+    <div style="flex:1;min-width:0">
+      <div style="display:flex;justify-content:space-between;font-size:13px"><span style="font-weight:700">Neckermann Strom</span><span style="color:#607168">jetzt</span></div>
+      <div style="margin-top:2px;font-size:14px;line-height:1.4">Der Strom ist jetzt günstig: [XX,X] ct/kWh bis [HH:MM] Uhr. Zeit für Waschmaschine und E-Auto.</div>
+    </div>
+  </div>
+  <div style="background:#f4f8f5;border-radius:20px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start">
+    <div style="width:38px;height:38px;border-radius:9px;background:#053c2b;flex:none;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="#91cf31" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg></div>
+    <div style="flex:1;min-width:0">
+      <div style="display:flex;justify-content:space-between;font-size:13px"><span style="font-weight:700">Neckermann Strom</span><span style="color:#607168">vor 2 Std.</span></div>
+      <div style="margin-top:2px;font-size:14px;line-height:1.4">Zeit für deinen Zählerstand. Foto machen, fertig.</div>
+    </div>
+  </div>
+
+  <div style="margin-top:6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1e3a2d">Widgets auf dem Home-Bildschirm</div>
+  <div style="display:flex;gap:14px">
+    <div style="width:158px;height:158px;box-sizing:border-box;border-radius:24px;background:#053c2b;color:#fff;padding:16px;display:flex;flex-direction:column;justify-content:space-between">
+      <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.8">Preis jetzt</div>
+      <div><div style="font-size:30px;font-weight:800;line-height:1">[XX,X]</div><div style="margin-top:2px;font-size:12px;opacity:.85">ct/kWh</div><div style="margin-top:8px;display:inline-block;background:#DFF1E7;color:#14573A;border-radius:10px;padding:3px 8px;font-size:12px;font-weight:700">Günstig</div></div>
+    </div>
+    <div style="width:158px;height:158px;box-sizing:border-box;border-radius:24px;background:#91cf31;color:#053c2b;padding:16px;display:flex;flex-direction:column;justify-content:space-between">
+      <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">Günstig ab</div>
+      <div><div style="font-size:30px;font-weight:800;line-height:1">[HH:MM]</div><div style="margin-top:4px;font-size:12px;font-weight:600">Uhr, nächstes Fenster</div></div>
+    </div>
+  </div>
+  <div style="width:330px;height:158px;box-sizing:border-box;border-radius:24px;background:#f4f8f5;padding:16px;display:flex;flex-direction:column;justify-content:space-between">
+    <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#607168"><span>Preise heute</span><span>Beispieldaten</span></div>
+    <div role="img" aria-label="Preisverlauf heute" style="height:84px;display:flex;align-items:flex-end;gap:3px">
+      <div style="flex:1;border-radius:2px;height:36px;background:#b3c5b9"></div><div style="flex:1;border-radius:2px;height:31px;background:#43b02a"></div><div style="flex:1;border-radius:2px;height:29px;background:#43b02a"></div><div style="flex:1;border-radius:2px;height:26px;background:#43b02a"></div><div style="flex:1;border-radius:2px;height:26px;background:#43b02a"></div><div style="flex:1;border-radius:2px;height:31px;background:#43b02a"></div><div style="flex:1;border-radius:2px;height:44px;background:#b3c5b9"></div><div style="flex:1;border-radius:2px;height:60px;background:#b3c5b9"></div><div style="flex:1;border-radius:2px;height:68px;background:#b3c5b9"></div><div style="flex:1;border-radius:2px;height:57px;background:#b3c5b9"></div><div style="flex:1;border-radius:2px;height:47px;background:#b3c5b9"></div><div style="flex:1;border-radius:2px;height:39px;background:#b3c5b9"></div><div style="flex:1;border-radius:2px;height:34px;background:#43b02a"></div><div style="flex:1;border-radius:2px;height:31px;background:#053c2b"></div><div style="flex:1;border-radius:2px;height:34px;background:#43b02a"></div><div style="flex:1;border-radius:2px;height:42px;background:#b3c5b9"></div><div style="flex:1;border-radius:2px;height:57px;background:#b3c5b9"></div><div style="flex:1;border-radius:2px;height:75px;background:#b3c5b9"></div><div style="flex:1;border-radius:2px;height:83px;background:#b3c5b9"></div><div style="flex:1;border-radius:2px;height:73px;background:#b3c5b9"></div><div style="flex:1;border-radius:2px;height:60px;background:#b3c5b9"></div><div style="flex:1;border-radius:2px;height:49px;background:#b3c5b9"></div><div style="flex:1;border-radius:2px;height:42px;background:#b3c5b9"></div><div style="flex:1;border-radius:2px;height:39px;background:#b3c5b9"></div>
+    </div>
+  </div>
+</div></div><figcaption>4 Mitteilung und Widgets</figcaption></figure></div></section><section class="mx-block" id="service"><div class="mx-head"><div class="mx-kick">Service</div><h2>Zählerstand, Umzug, Vertrag, Service</h2><p>Die Aufgaben, die heute über das Kontaktformular und das Kundenportal laufen, als kurze Abläufe auf dem Handy.</p></div><div class="mx-row"><figure class="mx-screen" id="s-Zaehler"><div class="mx-phone" lang="de"><div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#f4f8f5;color:#10281f;font-family:Inter,system-ui,sans-serif;overflow:hidden">
+  <div style="flex:1;padding:20px 20px 0;display:flex;flex-direction:column;min-height:0">
+    <a href="#s-Start" style="display:inline-flex;align-items:center;gap:4px;height:44px;font-size:15px;font-weight:600;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Start</a>
+    <h1 style="margin:4px 0 0;font-size:28px;font-weight:800;letter-spacing:-.01em;line-height:1.15">Zählerstand übermitteln</h1>
+
+    <div style="margin-top:14px;height:190px;border-radius:18px;background:#0b1f18;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden">
+      <div style="width:250px;height:92px;border-radius:10px;border:2px dashed #91cf31;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;letter-spacing:.12em;font-weight:600">[0 1 2 3 4 5]</div>
+      <div style="position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:13px;color:#E3E8EF">Halte den Zähler in den Rahmen</div>
+    </div>
+    <button type="button" style="margin-top:12px;height:52px;border-radius:14px;border:0;background:#91cf31;color:#053c2b;font:700 16px Inter,system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Foto aufnehmen</button>
+
+    <div style="margin:14px 0 6px;display:flex;align-items:center;gap:10px;font-size:13px;color:#607168"><div style="flex:1;height:1px;background:#dfe8e2"></div>oder selbst eingeben<div style="flex:1;height:1px;background:#dfe8e2"></div></div>
+
+    <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600">Zählerstand in kWh
+      <input type="text" inputmode="numeric" placeholder="[Zählerstand]" style="height:48px;box-sizing:border-box;border-radius:12px;border:1.5px solid #b3c5b9;background:#fff;padding:0 14px;font:400 16px Inter,system-ui,sans-serif;color:#10281f">
+    </label>
+    <label style="margin-top:10px;display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600">Ablesedatum
+      <input type="text" value="[TT.MM.JJJJ]" style="height:48px;box-sizing:border-box;border-radius:12px;border:1.5px solid #b3c5b9;background:#fff;padding:0 14px;font:400 16px Inter,system-ui,sans-serif;color:#10281f">
+    </label>
+
+    <a href="#s-Start" style="margin-top:14px;height:54px;border-radius:14px;background:#053c2b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;text-decoration:none">Zählerstand absenden</a>
+    <p style="margin:10px 0 0;font-size:12px;line-height:1.45;color:#607168;text-align:center">Die App liest die Zahl vom Foto. Du prüfst sie, bevor du sendest.</p>
+  </div>
+
+  <nav aria-label="Hauptmenü" style="height:84px;box-sizing:border-box;border-top:1px solid #dfe8e2;background:#fff;display:flex;padding-bottom:20px">
+    <a href="#s-Start" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:9px;border-top:3px solid #91cf31;margin-top:-1px;font:700 11px Inter,system-ui,sans-serif;color:#053c2b;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Start</a>
+    <a href="#s-Preise" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#607168;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>Preis</a>
+    <a href="#s-Vertrag" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#607168;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>Vertrag</a>
+    <a href="#s-Service" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#607168;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Service</a>
+  </nav>
+</div></div><figcaption>5 Zählerstand übermitteln</figcaption></figure><figure class="mx-screen" id="s-Umzug"><div class="mx-phone" lang="de"><div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#f4f8f5;color:#10281f;font-family:Inter,system-ui,sans-serif;overflow:hidden">
+  <div style="flex:1;padding:20px 20px 0;display:flex;flex-direction:column;min-height:0">
+    <a href="#s-Start" style="display:inline-flex;align-items:center;gap:4px;height:44px;font-size:15px;font-weight:600;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Start</a>
+    <h1 style="margin:4px 0 0;font-size:28px;font-weight:800;letter-spacing:-.01em;line-height:1.15">Umzug mitteilen</h1>
+    <p style="margin:6px 0 0;font-size:14px;line-height:1.45;color:#607168">Sag uns, wann und wohin du ziehst.</p>
+
+    <div style="margin-top:14px;display:flex;flex-direction:column;gap:10px">
+      <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600">Umzugsdatum
+        <input type="text" placeholder="[TT.MM.JJJJ]" style="height:48px;box-sizing:border-box;border-radius:12px;border:1.5px solid #b3c5b9;background:#fff;padding:0 14px;font:400 16px Inter,system-ui,sans-serif;color:#10281f">
+      </label>
+      <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600">Neue Adresse: Straße und Hausnummer
+        <input type="text" autocomplete="street-address" style="height:48px;box-sizing:border-box;border-radius:12px;border:1.5px solid #b3c5b9;background:#fff;padding:0 14px;font:400 16px Inter,system-ui,sans-serif;color:#10281f">
+      </label>
+      <div style="display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px">
+        <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600">PLZ
+          <input type="text" inputmode="numeric" autocomplete="postal-code" style="height:48px;box-sizing:border-box;border-radius:12px;border:1.5px solid #b3c5b9;background:#fff;padding:0 14px;font:400 16px Inter,system-ui,sans-serif;color:#10281f;width:100%">
+        </label>
+        <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600">Ort
+          <input type="text" autocomplete="address-level2" style="height:48px;box-sizing:border-box;border-radius:12px;border:1.5px solid #b3c5b9;background:#fff;padding:0 14px;font:400 16px Inter,system-ui,sans-serif;color:#10281f;width:100%">
+        </label>
+      </div>
+      <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600">Zählernummer der neuen Wohnung
+        <input type="text" style="height:48px;box-sizing:border-box;border-radius:12px;border:1.5px solid #b3c5b9;background:#fff;padding:0 14px;font:400 16px Inter,system-ui,sans-serif;color:#10281f">
+      </label>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+        <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600">Zählernummer alt
+          <input type="text" style="height:48px;box-sizing:border-box;border-radius:12px;border:1.5px solid #b3c5b9;background:#fff;padding:0 14px;font:400 16px Inter,system-ui,sans-serif;color:#10281f;width:100%">
+        </label>
+        <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600">Zählerstand alt
+          <input type="text" inputmode="numeric" style="height:48px;box-sizing:border-box;border-radius:12px;border:1.5px solid #b3c5b9;background:#fff;padding:0 14px;font:400 16px Inter,system-ui,sans-serif;color:#10281f;width:100%">
+        </label>
+      </div>
+    </div>
+
+    <a href="#s-Start" style="margin-top:16px;height:54px;border-radius:14px;background:#053c2b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;text-decoration:none">Umzug absenden</a>
+    <p style="margin:10px 0 0;font-size:12px;line-height:1.45;color:#607168;text-align:center">Wir melden uns, falls uns noch etwas fehlt.</p>
+  </div>
+
+  <nav aria-label="Hauptmenü" style="height:84px;box-sizing:border-box;border-top:1px solid #dfe8e2;background:#fff;display:flex;padding-bottom:20px">
+    <a href="#s-Start" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:9px;border-top:3px solid #91cf31;margin-top:-1px;font:700 11px Inter,system-ui,sans-serif;color:#053c2b;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Start</a>
+    <a href="#s-Preise" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#607168;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>Preis</a>
+    <a href="#s-Vertrag" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#607168;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>Vertrag</a>
+    <a href="#s-Service" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#607168;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Service</a>
+  </nav>
+</div></div><figcaption>6 Umzug mitteilen</figcaption></figure><figure class="mx-screen" id="s-Vertrag"><div class="mx-phone" lang="de"><div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#f4f8f5;color:#10281f;font-family:Inter,system-ui,sans-serif;overflow:hidden">
+  <div style="flex:1;padding:28px 20px 0;display:flex;flex-direction:column;min-height:0">
+    <h1 style="margin:0;font-size:30px;font-weight:800;letter-spacing:-.01em">Vertrag</h1>
+
+    <div style="margin-top:14px;background:#053c2b;color:#fff;border-radius:20px;padding:18px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+        <div><div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.75">Privatstrom</div><div style="margin-top:2px;font-size:20px;font-weight:800">[Tarifname]</div></div>
+        <div style="display:flex;align-items:center;gap:5px;background:#DFF1E7;color:#14573A;border-radius:12px;padding:4px 9px;font-size:12px;font-weight:700;flex:none"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>100 % Ökostrom</div>
+      </div>
+      <div style="margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;font-size:13px">
+        <div><div style="opacity:.7">Vertragsnummer</div><div style="margin-top:2px;font-weight:700">[Vertragsnummer]</div></div>
+        <div><div style="opacity:.7">Monatlicher Abschlag</div><div style="margin-top:2px;font-weight:700">[XX,XX] €</div></div>
+        <div style="grid-column:1 / -1"><div style="opacity:.7">Lieferstelle</div><div style="margin-top:2px;font-weight:700">[Straße, PLZ Ort]</div></div>
+      </div>
+    </div>
+
+    <a href="#s-Service" style="margin-top:10px;height:52px;border-radius:14px;border:1.5px solid #053c2b;color:#053c2b;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;text-decoration:none">Vertragsänderung mitteilen</a>
+
+    <h2 style="margin:18px 0 8px;font-size:15px;font-weight:700">Rechnungen</h2>
+    <div style="background:#fff;border:1px solid #dfe8e2;border-radius:16px">
+      <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #e6eee9"><div style="flex:1"><div style="font-size:15px;font-weight:600">Rechnung [MM/JJJJ]</div><div style="font-size:13px;color:#607168">[XX,XX] €</div></div><button type="button" aria-label="Rechnung herunterladen" style="width:44px;height:44px;border-radius:12px;border:1.5px solid #b3c5b9;background:#fff;color:#053c2b;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></button></div>
+      <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #e6eee9"><div style="flex:1"><div style="font-size:15px;font-weight:600">Rechnung [MM/JJJJ]</div><div style="font-size:13px;color:#607168">[XX,XX] €</div></div><button type="button" aria-label="Rechnung herunterladen" style="width:44px;height:44px;border-radius:12px;border:1.5px solid #b3c5b9;background:#fff;color:#053c2b;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></button></div>
+      <div style="display:flex;align-items:center;gap:12px;padding:12px 16px"><div style="flex:1"><div style="font-size:15px;font-weight:600">Rechnung [MM/JJJJ]</div><div style="font-size:13px;color:#607168">[XX,XX] €</div></div><button type="button" aria-label="Rechnung herunterladen" style="width:44px;height:44px;border-radius:12px;border:1.5px solid #b3c5b9;background:#fff;color:#053c2b;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></button></div>
+    </div>
+
+    <div style="margin-top:10px;display:flex;justify-content:space-between;font-size:14px;font-weight:600">
+      <a href="#s-Service" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none">Vertrag kündigen</a>
+      <a href="#s-Service" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none">Vertrag widerrufen</a>
+    </div>
+  </div>
+
+  <nav aria-label="Hauptmenü" style="height:84px;box-sizing:border-box;border-top:1px solid #dfe8e2;background:#fff;display:flex;padding-bottom:20px">
+    <a href="#s-Start" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#607168;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Start</a>
+    <a href="#s-Preise" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#607168;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>Preis</a>
+    <a href="#s-Vertrag" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:9px;border-top:3px solid #91cf31;margin-top:-1px;font:700 11px Inter,system-ui,sans-serif;color:#053c2b;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>Vertrag</a>
+    <a href="#s-Service" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#607168;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Service</a>
+  </nav>
+</div></div><figcaption>7 Vertrag und Rechnungen</figcaption></figure><figure class="mx-screen" id="s-Service"><div class="mx-phone" lang="de"><div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#f4f8f5;color:#10281f;font-family:Inter,system-ui,sans-serif;overflow:hidden">
+  <div style="flex:1;padding:28px 20px 0;display:flex;flex-direction:column;min-height:0">
+    <h1 style="margin:0;font-size:30px;font-weight:800;letter-spacing:-.01em">Service</h1>
+
+    <div style="margin-top:14px;background:#fff;border:1px solid #dfe8e2;border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#053c2b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <div style="flex:1"><div style="font-size:15px;font-weight:700">Kundenservice</div><div style="margin-top:1px;font-size:13px;color:#607168">Mo bis Fr, 08:30 bis 14:30 Uhr</div></div>
+      <div style="font-size:12px;font-weight:700;color:#14573A;background:#DFF1E7;border-radius:10px;padding:4px 9px">Jetzt erreichbar</div>
+    </div>
+
+    <div style="margin-top:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+      <a href="tel:+494036880890" style="height:54px;border-radius:14px;background:#91cf31;color:#053c2b;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:700;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Anrufen</a>
+      <a href="#s-Service" style="height:54px;border-radius:14px;border:1.5px solid #053c2b;color:#053c2b;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;text-decoration:none">Rückruf anfordern</a>
+    </div>
+    <a href="mailto:kundendienst@neckermann-strom.de" style="display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;text-decoration:none">kundendienst@neckermann-strom.de</a>
+
+    <h2 style="margin:6px 0 8px;font-size:15px;font-weight:700">Häufige Fragen</h2>
+    <div style="background:#fff;border:1px solid #dfe8e2;border-radius:16px">
+      <a href="#s-Service" style="display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 16px;border-bottom:1px solid #e6eee9;font-size:14px;font-weight:600;text-decoration:none;color:#10281f">[Frage 1]<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#607168" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+      <a href="#s-Service" style="display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 16px;border-bottom:1px solid #e6eee9;font-size:14px;font-weight:600;text-decoration:none;color:#10281f">[Frage 2]<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#607168" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+      <a href="#s-Service" style="display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 16px;font-size:14px;font-weight:600;text-decoration:none;color:#10281f">Alle Fragen und Antworten<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#607168" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+    </div>
+
+    <div style="margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+      <a href="#s-Service" style="min-height:84px;box-sizing:border-box;background:#ecf7dc;border-radius:16px;padding:14px;text-decoration:none;color:#10281f;display:flex;flex-direction:column;justify-content:space-between"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#053c2b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M18 8v6M15 11h6"/></svg><span style="font-size:14px;font-weight:700">Freunde werben</span></a>
+      <a href="https://solarmeister-shop.de" style="min-height:84px;box-sizing:border-box;background:#fff;border:1px solid #dfe8e2;border-radius:16px;padding:14px;text-decoration:none;color:#10281f;display:flex;flex-direction:column;justify-content:space-between"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#053c2b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg><span style="font-size:14px;font-weight:700">Solar Meister Onlineshop</span></a>
+    </div>
+
+    <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:0 18px;font-size:13px;font-weight:600">
+      <a href="#s-Service" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none">Datenschutz</a>
+      <a href="#s-Service" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none">Impressum</a>
+      <a href="#s-Service" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none">AGB</a>
+      <a href="#s-Service" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:#A8261E">Konto löschen</a>
+      <a href="#s-Main" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none">Abmelden</a>
+    </div>
+  </div>
+
+  <nav aria-label="Hauptmenü" style="height:84px;box-sizing:border-box;border-top:1px solid #dfe8e2;background:#fff;display:flex;padding-bottom:20px">
+    <a href="#s-Start" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#607168;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Start</a>
+    <a href="#s-Preise" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#607168;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>Preis</a>
+    <a href="#s-Vertrag" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font:500 11px Inter,system-ui,sans-serif;color:#607168;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>Vertrag</a>
+    <a href="#s-Service" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:9px;border-top:3px solid #91cf31;margin-top:-1px;font:700 11px Inter,system-ui,sans-serif;color:#053c2b;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Service</a>
+  </nav>
+</div></div><figcaption>8 Service</figcaption></figure></div></section>
+<div id="offen"></div>
+</div>
+
+<section class="mx-notes shell">
+  <aside class="mx-note"><h3>Woher die Inhalte kommen</h3><ul>
+    <li>Alles stammt von neckermann-strom.de: Kundenportal-Login (Kundennummer und Passwort), Kontaktformular (Zählerstand, Umzug, Vertragsänderung, Rückruf), Servicezeit Mo bis Fr 08:30 bis 14:30 Uhr, Freunde werben, FAQ, Kündigen und Widerrufen.</li>
+    <li>Der Kern ist der dynamische Stromtarif. Die Preise im Chart sind <strong>Beispieldaten</strong>, keine echten Preise.</li>
+    <li>Tarifnamen und Preise stehen nicht auf der Website. Dort stehen [Platzhalter].</li>
+    <li>Farben und Logo stammen aus diesem Brand Hub.</li>
+  </ul></aside>
+  <aside class="mx-note mx-note-warn"><h3>Offene Fragen</h3><ul>
+    <li>Ansprache: Die App sagt „du“ wie die Website. Das Kundenportal sagt „Sie“. Was gilt?</li>
+    <li>Gibt es eine Schnittstelle zum Kundenportal (Verträge, Rechnungen, Zählerstand)? Ohne sie bleibt die App ein Anzeige- und Formularwerkzeug.</li>
+    <li>Echte Börsenpreise brauchen eine Datenquelle, zum Beispiel den Netzbetreiber oder die Börse.</li>
+    <li>Für den App Store: Konto löschen in der App und eine Datenschutzerklärung.</li>
+  </ul></aside>
+</section>
+
+</main>
+<footer class="footer"><div class="footer-row shell"><strong>Neckermann Strom</strong><span>Konzeptentwurf, keine veröffentlichte App · <a href="../">Brand Hub</a></span></div></footer>
+<script>
+(function(){
+  function $(s,r){return (r||document).querySelector(s)}
+  function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+  var P=document.getElementById('s-Preise');
+  if(P){
+    var v=[28, 24, 22, 20, 20, 24, 34, 46, 52, 44, 36, 30, 26, 24, 26, 32, 44, 58, 64, 56, 46, 38, 32, 30], sel=13, notify=true;
+    var bars=$$('[data-role=bar]',P);
+    function pad(n){return n<10?'0'+n:''+n}
+    function lvl(x){return x<=26?'Sehr günstig':x<=34?'Günstig':x<=46?'Mittel':'Teuer'}
+    function paint(){
+      bars.forEach(function(b,i){
+        var on=i===sel;
+        b.setAttribute('aria-pressed',on);
+        b.style.background=on?'#053c2b':(v[i]<=26?'#43b02a':'#b3c5b9');
+      });
+      $('[data-role=hour]',P).textContent=pad(sel)+':00 bis '+pad((sel+1)%24)+':00 Uhr';
+      var l=$('[data-role=level]',P);
+      l.textContent=lvl(v[sel]);
+      l.style.color=v[sel]<=34?'#14573A':(v[sel]<=46?'#607168':'#A8261E');
+    }
+    bars.forEach(function(b,i){b.addEventListener('click',function(){sel=i;paint()})});
+    $('[data-role=prev]',P).addEventListener('click',function(){sel=(sel+23)%24;paint()});
+    $('[data-role=next]',P).addEventListener('click',function(){sel=(sel+1)%24;paint()});
+    var sw=$('[data-role=notify]',P);
+    sw.addEventListener('click',function(){
+      notify=!notify;
+      sw.setAttribute('aria-checked',notify);
+      sw.style.background=notify?'#053c2b':'#a9b9af';
+      sw.firstElementChild.style.left=notify?'23px':'3px';
+    });
+    $('[data-role=hour]',P).parentNode.setAttribute('aria-live','polite');
+  }
+})();
+</script>
+</body>
+</html>
