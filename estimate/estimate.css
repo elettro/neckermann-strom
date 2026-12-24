@@ -12,6 +12,15 @@ body{background:#07382a}
 /* ---------- scene ---------- */
 .stage{position:relative;background:linear-gradient(#03201a 0%,#06382b 48%,#14694a 82%,#4d9a52 100%)}
 .sky{position:absolute;inset:0;width:100%;height:100%}
+/* shooting stars: each crosses in about a second, then waits out its cycle; .slow is the comet */
+.comets{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.comets i{position:absolute;top:5%;left:92%;width:96px;height:2px;border-radius:2px;background:linear-gradient(90deg,#f6ffe6,rgba(196,236,146,.45) 22%,transparent);opacity:0;animation:shoot 9s 2.2s linear infinite}
+.comets i:nth-child(2){top:20%;left:62%;width:70px;animation-duration:14s;animation-delay:6.5s}
+.comets i:nth-child(3){top:2%;left:48%;width:120px;animation-duration:19s;animation-delay:11s}
+.comets .slow{top:14%;left:104%;width:170px;height:3px;animation:comet 31s 4s linear infinite}
+.comets .slow:before{content:"";position:absolute;left:-3px;top:-2px;width:7px;height:7px;border-radius:50%;background:#f6ffe6;box-shadow:0 0 10px 3px rgba(196,236,146,.6)}
+@keyframes shoot{0%{opacity:0;transform:rotate(-26deg) translateX(0)}2%{opacity:.85}8%{opacity:.6}11%,100%{opacity:0;transform:rotate(-26deg) translateX(-380px)}}
+@keyframes comet{0%{opacity:0;transform:rotate(-9deg) translateX(0)}3%{opacity:.6}20%{opacity:.5}26%,100%{opacity:0;transform:rotate(-9deg) translateX(-1100px)}}
 .land{position:absolute;left:0;bottom:-1px;width:100%;height:104px}
 .stage-in{position:relative;padding-top:22px}
 .intro{padding:0 20px;text-align:center}
