@@ -9,7 +9,7 @@
 <title>Power price estimate | Neckermann Strom</title>
 <link rel="preload" href="fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles.css?v=010d461f">
-<link rel="stylesheet" href="estimate.css?v=29948f91">
+<link rel="stylesheet" href="estimate.css?v=e33cf860">
 </head>
 <body>
 <header class="site-header"><nav class="nav shell" aria-label="Primary navigation"><a class="brand" href="../" aria-label="Neckermann Strom home"><img src="../assets/neckermann-strom-logo.webp" alt="Neckermann Strom"></a><button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span></button><div class="nav-links" id="nav-links"><a href="../">Brand Hub</a><a href="../#logos">Logos</a><a href="../footer/">Footer Gallery</a><a href="../contest/">Contest Planning</a><a href="../instant-winner/">Instant Winner</a><a href="../kaffee/">Kaffee</a><a href="../promo-cards/">Promo Cards</a><a href="../mobile/">Mobile UX</a><a href="../holidays/">Holidays</a><a href="./" aria-current="page">Estimate</a></div></nav></header>
@@ -19,11 +19,13 @@
   <section class="stage" aria-label="Your home">
     <div class="day-sky" aria-hidden="true"></div>
     <div class="overcast" aria-hidden="true"></div>
+    <div class="gloom" aria-hidden="true"></div>
     <div class="dusk" aria-hidden="true"></div>
     <svg class="sky" id="sky" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
     <div class="comets" aria-hidden="true"><i></i><i></i><i></i><i class="slow"></i></div>
     <div class="heaven" aria-hidden="true"><b id="sun"></b></div>
     <div class="clouds" id="clouds" aria-hidden="true"></div>
+    <div class="lightning" aria-hidden="true"><i></i><svg viewBox="0 0 60 120"><path d="M36 0 14 52h15L16 120l34-78H33L46 0z"/></svg></div>
     <svg class="land" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0 70C160 10 300 20 470 62S820 90 960 40s180-20 240 0v160H0z" fill="#0b4b37"/>
       <path d="M0 112C220 70 420 92 640 100s380-26 560 0v100H0z" fill="#07382a"/>
@@ -47,6 +49,7 @@
         </form>
       </div>
     </div>
+    <div class="rain" aria-hidden="true"><i></i><i></i></div>
   </section>
 
   <section class="panel" aria-label="Your details">
@@ -113,7 +116,7 @@
   <p class="fine" id="sFine"></p>
 </dialog>
 
-<script src="rates.js?v=29948f91"></script>
-<script src="estimate.js?v=29948f91"></script>
+<script src="rates.js?v=e33cf860"></script>
+<script src="estimate.js?v=e33cf860"></script>
 </body>
 </html>
