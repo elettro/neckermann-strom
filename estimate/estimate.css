@@ -2,7 +2,7 @@
 @font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(fonts/poppins-latin-700-normal.woff2) format("woff2")}
 body{background:#07382a}
 .site-header{position:relative}
-.est{--lit:0;--ground:#07382a;--glow:#ffd46b;--cream:#fff6dc;--soft:#b9d6c8;--edge:#2b6a54;
+.est{--lit:0;--day:1;--cloud:0;--light:calc(var(--day)*(1 - var(--cloud)*.3));--shine:calc(var(--day)*(1 - var(--cloud)*.7));--ground:#07382a;--glow:#ffd46b;--cream:#fff6dc;--soft:#b9d6c8;--edge:#2b6a54;
   position:relative;overflow:hidden;background:var(--ground);color:var(--cream);font-family:Poppins,system-ui,sans-serif;font-weight:500;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 .est button,.est input,.sheet button{font:inherit;color:inherit}
 .est :focus-visible,.sheet :focus-visible{outline:3px solid #aee56b;outline-offset:3px}
@@ -21,11 +21,27 @@ body{background:#07382a}
 .comets .slow:before{content:"";position:absolute;left:-3px;top:-2px;width:7px;height:7px;border-radius:50%;background:#f6ffe6;box-shadow:0 0 10px 3px rgba(196,236,146,.6)}
 @keyframes shoot{0%{opacity:0;transform:rotate(-26deg) translateX(0)}2%{opacity:.85}8%{opacity:.6}11%,100%{opacity:0;transform:rotate(-26deg) translateX(-380px)}}
 @keyframes comet{0%{opacity:0;transform:rotate(-9deg) translateX(0)}3%{opacity:.6}20%{opacity:.5}26%,100%{opacity:0;transform:rotate(-9deg) translateX(-1100px)}}
+/* --day runs slowly from 1 (midday) to 0 (night) and back, see estimate.js */
+.day-sky,.dusk,.heaven{position:absolute;inset:0}
+.day-sky{background:linear-gradient(#0e5c90 0%,#1a75ab 36%,#59b1d6 66%,#c9ebee 90%);opacity:var(--day);transition:opacity .6s linear}
+.overcast{position:absolute;inset:0;background:linear-gradient(#44596a 0%,#587080 36%,#90a5ad 70%,#c3cfcf 92%);opacity:calc(var(--day)*var(--cloud)*.92);transition:opacity .6s linear}
+/* --at is the cloudiness at which this cloud starts to show, so half-cloudy days get fewer clouds */
+.clouds{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.clouds svg{position:absolute;left:0;top:var(--y);width:var(--w);height:auto;opacity:calc((var(--cloud) - var(--at))*3.5);transition:opacity .6s linear;animation:drift var(--t) var(--d) linear infinite}
+.clouds path{fill:color-mix(in oklab,#eef4f5 calc(var(--day)*100%),#1c3d3a);transition:fill .6s linear}
+.clouds path+path{fill:color-mix(in oklab,#c3d0d6 calc(var(--day)*100%),#163330)}
+@keyframes drift{from{transform:translateX(-260px)}to{transform:translateX(calc(100vw + 60px))}}
+.dusk{background:linear-gradient(transparent 34%,rgba(240,138,75,.6) 66%,#ffc56e 88%);opacity:calc(var(--day)*(1 - var(--day))*3.4*(1 - var(--cloud)*.7));transition:opacity .6s linear}
+.sky,.comets{opacity:calc((1 - var(--day)*1.7)*(1 - var(--cloud)*.6));transition:opacity .6s linear}
+.land-day{opacity:var(--light);transition:opacity .6s linear}
+/* keeps the low sun's glow off the controls below */
+.heaven{clip-path:inset(0 -600px)}
+.heaven b{opacity:calc(1 - var(--cloud)*.8);transition:opacity .6s linear;position:absolute;left:0;top:0;width:52px;height:52px;margin:-26px;border-radius:50%;background:#fff3b8;box-shadow:0 0 0 9px rgba(255,236,150,.28),0 0 0 22px rgba(255,236,150,.14),0 0 70px 26px rgba(255,226,120,.5);will-change:transform}
 .land{position:absolute;left:0;bottom:-1px;width:100%;height:104px}
 .stage-in{position:relative;padding-top:22px}
 .intro{padding:0 20px;text-align:center}
 .intro h1{margin:0 auto;max-width:13em;font-size:clamp(27px,7.6vw,34px);font-weight:700;line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
-.intro p{margin:8px 0 0;color:var(--soft);font-size:15px}
+.intro p{text-shadow:0 1px 8px rgba(3,32,26,.5);margin:8px 0 0;color:#e9f5ea;font-size:15px}
 .scene{position:relative;width:min(100%,430px);margin:0 auto}
 .scene>svg{display:block;width:100%;height:auto;overflow:visible}
 
@@ -45,13 +61,14 @@ body{background:#07382a}
 
 /* house drawing: surfaces warm up as --lit goes from 0 to 1 */
 #house *{transition:fill .5s,opacity .4s}
-.wall{fill:color-mix(in oklab,#fff0c9 calc(var(--lit)*62% + 20%),#0f4c3a)}
-.wall2{fill:color-mix(in oklab,#ffe2a8 calc(var(--lit)*62% + 11%),#0c4131)}
-.roof{fill:color-mix(in oklab,#c65f3c calc(var(--lit)*50% + 38%),#0a2c26)}
+.wall{fill:color-mix(in oklab,#fff0c9 max(var(--lit)*62% + 20%,var(--light)*90%),#0f4c3a)}
+.wall2{fill:color-mix(in oklab,#ffe2a8 max(var(--lit)*62% + 11%,var(--light)*86%),#0c4131)}
+.roof{fill:color-mix(in oklab,#c65f3c max(var(--lit)*50% + 38%,var(--light)*96%),#0a2c26)}
 .roofline{fill:none;stroke:#062119;stroke-opacity:.28;stroke-width:1.5}
-.trim{fill:color-mix(in oklab,#fff calc(var(--lit)*60% + 25%),#12513f)}
-.glass{fill:#0a2f28}.win.on .glass{fill:var(--glow)}
-.halo{opacity:0}.win.on .halo{opacity:.75}
+.trim{fill:color-mix(in oklab,#fff max(var(--lit)*60% + 25%,var(--light)*96%),#12513f)}
+.wall3{fill:color-mix(in oklab,#d9d3b4 calc(var(--day)*78%),#1b5442)}
+.glass{fill:color-mix(in oklab,#5d94a8 calc(var(--day)*70%),#0a2f28)}.win.on .glass{fill:var(--glow)}
+.halo{opacity:0}.win.on .halo{opacity:calc(.75 - var(--light)*.55)}
 .person{transform:translateY(40px);opacity:0;transition:transform .45s cubic-bezier(.2,1.4,.4,1),opacity .2s!important}
 .win.on .person{transform:none;opacity:1}
 .win.on .glass{animation:flick .45s}
@@ -64,6 +81,16 @@ body{background:#07382a}
 .thing.on .real{opacity:1;transform:none}
 .for-flat,[data-home=flat] .for-house{display:none}
 [data-home=flat] .for-flat{display:inline}
+/* the balcony panel only works while the sun is up */
+.cell{fill:color-mix(in oklab,#2f86dc calc(var(--shine)*80%),#123a6b)}
+.power{opacity:calc((var(--shine) - .12)*1.3);pointer-events:none}
+.power path{fill:none;stroke:#ff9d0a;stroke-width:4;stroke-linecap:round;stroke-dasharray:10 60;stroke-dashoffset:10}
+.power .aura{transform-box:fill-box;transform-origin:center}
+.thing.on .power path{animation:radiate 2.6s linear infinite}
+.thing.on .power path:nth-of-type(even){animation-delay:-1.3s}
+.thing.on .power .aura{animation:aura 2.6s ease-in-out infinite}
+@keyframes radiate{0%{stroke-dashoffset:10;stroke-opacity:0}25%,60%{stroke-opacity:1}100%{stroke-dashoffset:-32;stroke-opacity:0}}
+@keyframes aura{0%,100%{transform:scale(.86);opacity:.7}50%{transform:scale(1.1);opacity:1}}
 .cable{fill:none;stroke-linecap:round}
 .pulse{stroke-dasharray:10 34;animation:flow var(--flow,1.6s) linear infinite}
 @keyframes flow{to{stroke-dashoffset:-88}}
@@ -164,6 +191,9 @@ body{background:#07382a}
   .stage-in{display:flex;flex-direction:column;justify-content:space-between;width:calc(100% - 470px);padding:44px 0 26px}
   .intro h1{font-size:clamp(38px,4vw,58px)}.intro p{font-size:18px;margin-top:12px}
   .land{height:190px}
+  .clouds svg{width:calc(var(--w)*1.7)}
+  .heaven{right:470px}
+  .heaven b{width:76px;height:76px;margin:-38px}
   .scene{width:min(94%,calc((100svh - 340px)*1.147),720px);min-width:430px}
   .sign{width:29%}
   .sign input{height:44px;font-size:27px}.sign label,.sign output{font-size:13px}.sign.ok output{font-size:16px}.sign:before,.sign:after{height:70px}
@@ -172,4 +202,4 @@ body{background:#07382a}
   .sheet{margin:auto;border-radius:22px}
 }
 @media(max-width:350px){.cta{padding:0 12px;font-size:14px!important}.price strong{font-size:26px}.tile{padding:8px}.stepper{grid-template-columns:44px 1fr 44px}}
-@media(prefers-reduced-motion:reduce){.est *,.sheet{animation:none!important;transition:none!important}.air path{opacity:.8}}
+@media(prefers-reduced-motion:reduce){.est *,.sheet{animation:none!important;transition:none!important}.air path{opacity:.8}.power path{stroke-dashoffset:-8}}
