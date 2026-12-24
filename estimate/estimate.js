@@ -77,9 +77,20 @@
     [0, 1, 80, 36], [14, 1, 86, 43], [34, 0, 95, 96], [34.1, 0, 5, 96],
     [50, 0, 5, 96], [68, 1, 15, 40], [80, 1, 47, 35], [92, 1, 80, 36]
   ];
-  var sun = $("sun"), lastDay = -1;
+  /* Weather per day, 0 clear to 1 overcast. It changes in the dark, so each morning starts new. */
+  var WEATHER = [0, 1, 0, 0.5, 0, 0.85], NIGHT = [40, 50];
+  /* y %, width px, seconds to cross, head start, cloudiness at which it appears */
+  $("clouds").innerHTML = [[30, 190, 110, 12, 0.05], [38, 130, 85, 60, 0.05], [33, 150, 95, 40, 0.3], [46, 200, 130, 96, 0.3], [29, 230, 140, 75, 0.5], [41, 170, 105, 88, 0.5], [34, 210, 120, 30, 0.6], [52, 150, 100, 20, 0.6]].map(function (c) {
+    return '<svg viewBox="0 0 200 80" style="--y:' + c[0] + "%;--w:" + c[1] + "px;--t:" + c[2] + "s;--d:-" + c[3] + "s;--at:" + c[4] + '"><path d="M34 74a24 24 0 0 1-2-48 34 34 0 0 1 62-10 28 28 0 0 1 44 14 23 23 0 0 1 28 44z"/><path d="M34 74a24 24 0 0 1-23-20c20 10 50 4 72 8s60-2 98-8a23 23 0 0 1-15 20z"/></svg>';
+  }).join("");
+  var sun = $("sun"), lastDay = -1, lastCloud = -1;
   function skyAt(sec) {
-    sec %= SKY[SKY.length - 1][0];
+    var loop = SKY[SKY.length - 1][0], n = Math.floor(sec / loop);
+    sec %= loop;
+    var turn = Math.min(1, Math.max(0, (sec - NIGHT[0]) / (NIGHT[1] - NIGHT[0])));
+    var from = WEATHER[n % WEATHER.length], to = WEATHER[(n + 1) % WEATHER.length];
+    var cloud = Math.round((from + (to - from) * turn) * 50) / 50;
+    if (cloud !== lastCloud) { est.style.setProperty("--cloud", cloud); lastCloud = cloud; }
     var i = 1; while (SKY[i][0] < sec) i++;
     var a = SKY[i - 1], b = SKY[i], x = (sec - a[0]) / (b[0] - a[0]);
     var at = function (n, f) { return a[n] + (b[n] - a[n]) * f; };
