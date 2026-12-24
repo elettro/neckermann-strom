@@ -74,14 +74,14 @@
      One loop. Each stop: seconds, daylight (1 midday, 0 night), sun x and y in % of the sky.
      The sun is below the hills whenever it jumps from right to left. */
   var SKY = [
-    [0, 1, 80, 36], [14, 1, 86, 43], [34, 0, 95, 96], [34.1, 0, 5, 96],
-    [50, 0, 5, 96], [68, 1, 15, 40], [80, 1, 47, 35], [92, 1, 80, 36]
+    [0, 1, 80, 36], [8, 1, 86, 43], [28, 0, 95, 96], [28.1, 0, 5, 96],
+    [44, 0, 5, 96], [62, 1, 15, 40], [74, 1, 47, 35], [86, 1, 80, 36]
   ];
   /* Weather per day, 0 clear to 1 overcast. It changes in the dark, so each morning starts new. */
-  var WEATHER = [0, 1, 0, 0.5, 0, 0.85], NIGHT = [40, 50];
+  var WEATHER = [0, 1, 0, 0.5, 0, 0.85], NIGHT = [34, 44];
   /* y %, width px, seconds to cross, head start, cloudiness at which it appears */
-  $("clouds").innerHTML = [[30, 190, 110, 12, 0.05], [38, 130, 85, 60, 0.05], [33, 150, 95, 40, 0.3], [46, 200, 130, 96, 0.3], [29, 230, 140, 75, 0.5], [41, 170, 105, 88, 0.5], [34, 210, 120, 30, 0.6], [52, 150, 100, 20, 0.6]].map(function (c) {
-    return '<svg viewBox="0 0 200 80" style="--y:' + c[0] + "%;--w:" + c[1] + "px;--t:" + c[2] + "s;--d:-" + c[3] + "s;--at:" + c[4] + '"><path d="M34 74a24 24 0 0 1-2-48 34 34 0 0 1 62-10 28 28 0 0 1 44 14 23 23 0 0 1 28 44z"/><path d="M34 74a24 24 0 0 1-23-20c20 10 50 4 72 8s60-2 98-8a23 23 0 0 1-15 20z"/></svg>';
+  $("clouds").innerHTML = [[30, 190, 110, 12, 0.05], [38, 130, 85, 60, 0.05], [33, 150, 95, 40, 0.3], [46, 200, 130, 96, 0.3], [29, 230, 140, 75, 0.5], [41, 170, 105, 88, 0.5], [34, 210, 120, 30, 0.6], [52, 150, 100, 20, 0.6]].map(function (c, i) {
+    return '<svg viewBox="0 0 200 80" style="--x:' + (i * 37 % 100 - 12) + "vw;--y:" + c[0] + "%;--w:" + c[1] + "px;--t:" + c[2] + "s;--d:-" + c[3] + "s;--at:" + c[4] + '"><path d="M34 74a24 24 0 0 1-2-48 34 34 0 0 1 62-10 28 28 0 0 1 44 14 23 23 0 0 1 28 44z"/><path d="M34 74a24 24 0 0 1-23-20c20 10 50 4 72 8s60-2 98-8a23 23 0 0 1-15 20z"/></svg>';
   }).join("");
   var sun = $("sun"), lastDay = -1, lastCloud = -1;
   function skyAt(sec) {
@@ -99,9 +99,11 @@
     var box = sun.parentNode;
     sun.style.transform = "translate(" + (at(2, x) / 100 * box.clientWidth).toFixed(1) + "px," + (at(3, x) / 100 * box.clientHeight).toFixed(1) + "px)";
   }
+  /* The slow fade also runs with "Reduce Motion" on: many phones have it set, and only light changes.
+     Drifting clouds, comets and moving rays stay off there (see the end of estimate.css). */
   skyAt(0);
-  if (calm) addEventListener("resize", function () { skyAt(0); });
-  else { var skyStart = performance.now(); requestAnimationFrame(function tick(t) { skyAt(Math.max(0, t - skyStart) / 1000); requestAnimationFrame(tick); }); }
+  var skyStart = performance.now();
+  requestAnimationFrame(function tick(t) { skyAt(Math.max(0, t - skyStart) / 1000); requestAnimationFrame(tick); });
 
   /* ---------- tiles ---------- */
   var T = [
@@ -204,7 +206,7 @@
 
   /* ---------- input ---------- */
   function setPeople(n) { touched = true; state.people = Math.max(1, Math.min(5, n)); render(); }
-  function toggle(k) { touched = true; if (k === "hotWater" && active("heatPump")) return; state[k] = !state[k]; render(); }
+  function toggle(k) { touched = true; if (!state.people) state.people = 2; if (k === "hotWater" && active("heatPump")) return; state[k] = !state[k]; render(); }
   var touched = false;
   $("less").onclick = function () { setPeople(state.people - 1); };
   $("more").onclick = function () { setPeople(state.people + 1); };
