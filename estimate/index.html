@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Light up the house and see what power could cost at your place with Neckermann Strom.">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="theme-color" content="#053c2b">
+<title>Power price estimate | Neckermann Strom</title>
+<link rel="preload" href="fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="estimate.css">
+</head>
+<body>
+<header class="site-header"><nav class="nav shell" aria-label="Primary navigation"><a class="brand" href="../" aria-label="Neckermann Strom home"><img src="../assets/neckermann-strom-logo.webp" alt="Neckermann Strom"></a><div class="nav-links"><a href="../">Brand Hub</a><a href="../#logos">Logos</a><a href="../footer/">Footer Gallery</a><a href="../contest/">Contest Planning</a><a href="../instant-winner/">Instant Winner</a><a href="../kaffee/">Kaffee</a><a href="../promo-cards/">Promo Cards</a><a href="../mobile/">Mobile UX</a><a href="../holidays/">Holidays</a><a href="./" aria-current="page">Estimate</a></div></nav></header>
+
+<main class="est" id="est" data-home="house">
+  <section class="stage" aria-label="Your home">
+    <svg class="sky" id="sky" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+    <div class="comets" aria-hidden="true"><i></i><i></i><i></i><i class="slow"></i></div>
+    <svg class="land" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 70C160 10 300 20 470 62S820 90 960 40s180-20 240 0v160H0z" fill="#0b4b37"/>
+      <path d="M0 112C220 70 420 92 640 100s380-26 560 0v100H0z" fill="#07382a"/>
+    </svg>
+    <div class="stage-in">
+      <div class="intro">
+        <h1>What would power cost at your place?</h1>
+        <p>Tap the house. Every light changes the price.</p>
+      </div>
+      <div class="scene" id="scene">
+        <svg id="house" viewBox="0 0 390 340" aria-hidden="true"></svg>
+        <form class="sign" id="sign" novalidate>
+          <label for="plz">Your postcode</label>
+          <input id="plz" name="plz" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="_ _ _ _ _" aria-describedby="town">
+          <output id="town" for="plz" aria-live="polite">Type 5 digits</output>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Your details">
+    <div class="meter" id="meter">
+      <div class="meter-read">
+        <div class="drums" id="drums" aria-hidden="true"></div>
+        <form class="own" id="own" hidden novalidate>
+          <label class="vh" for="ownKwh">Your yearly use in kWh</label>
+          <input id="ownKwh" inputmode="numeric" maxlength="6" placeholder="3500" autocomplete="off">
+          <button type="submit">Set</button>
+        </form>
+        <span class="unit">kWh a year</span>
+      </div>
+      <button class="link" id="ownBtn" type="button">I know my real number</button>
+      <p class="own-msg" id="ownMsg" role="status"></p>
+    </div>
+
+    <div class="row">
+      <fieldset class="seg">
+        <legend>I live in a</legend>
+        <label><input type="radio" name="home" value="flat"><span>Flat</span></label>
+        <label><input type="radio" name="home" value="house" checked><span>House</span></label>
+      </fieldset>
+      <div class="people" role="group" aria-labelledby="pplLabel">
+        <span id="pplLabel">People</span>
+        <div class="stepper">
+          <button type="button" id="less" aria-label="One person fewer">−</button>
+          <output id="ppl">2</output>
+          <button type="button" id="more" aria-label="One person more">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tiles" id="tiles" role="group" aria-label="Things that use or make power"></div>
+
+    <details class="bill" id="bill">
+      <summary>How we worked this out</summary>
+      <table><tbody id="lines"></tbody></table>
+      <p id="rateNote"></p>
+      <p class="src">Averages from Stromspiegel 2025, co2online and Verbraucherzentrale NRW. Town names from GeoNames (CC BY 4.0).</p>
+    </details>
+
+    <div class="bar">
+      <div class="price">
+        <strong><span id="price">€0</span><small> a month</small></strong>
+        <span class="tag" id="tag">Example price</span>
+      </div>
+      <button class="cta" id="cta" type="button">Get my real quote</button>
+    </div>
+    <p class="vh" id="live" aria-live="polite"></p>
+  </section>
+</main>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+  <button class="x" id="sheetX" type="button" aria-label="Close">×</button>
+  <h2 id="sheetTitle">Get your real price</h2>
+  <p>Our quote form asks for these two numbers and your local grid operator <span lang="de">(Netzbetreiber)</span>. It is in German for now.</p>
+  <dl>
+    <div><dt>Postcode <i lang="de">Postleitzahl</i></dt><dd id="sPlz"></dd></div>
+    <div><dt>Yearly use <i lang="de">Jahresverbrauch</i></dt><dd id="sKwh"></dd></div>
+  </dl>
+  <a class="cta" href="https://www.neckermann-strom.de/" target="_blank" rel="noopener">Open the quote form</a>
+  <div class="alt"><a href="tel:+494036880890">Call 040 36880890</a><a id="mail" href="mailto:kundendienst@neckermann-strom.de">Send by email</a></div>
+  <p class="fine" id="sFine"></p>
+</dialog>
+
+<script src="rates.js"></script>
+<script src="estimate.js"></script>
+</body>
+</html>
