@@ -16,11 +16,19 @@
 
 <main class="est" id="est" data-home="house">
   <section class="stage" aria-label="Your home">
+    <div class="day-sky" aria-hidden="true"></div>
+    <div class="dusk" aria-hidden="true"></div>
     <svg class="sky" id="sky" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
     <div class="comets" aria-hidden="true"><i></i><i></i><i></i><i class="slow"></i></div>
+    <div class="heaven" aria-hidden="true"><b id="sun"></b></div>
     <svg class="land" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0 70C160 10 300 20 470 62S820 90 960 40s180-20 240 0v160H0z" fill="#0b4b37"/>
       <path d="M0 112C220 70 420 92 640 100s380-26 560 0v100H0z" fill="#07382a"/>
+    </svg>
+    <svg class="land land-day" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="hillA" x2="0" y2="1"><stop stop-color="#8cc152"/><stop offset="1" stop-color="#2c7a3d"/></linearGradient><linearGradient id="hillB" x2="0" y2="1"><stop stop-color="#4b9b45"/><stop offset=".55" stop-color="#1d6338"/><stop offset="1" stop-color="#07382a"/></linearGradient></defs>
+      <path d="M0 70C160 10 300 20 470 62S820 90 960 40s180-20 240 0v160H0z" fill="url(#hillA)"/>
+      <path d="M0 112C220 70 420 92 640 100s380-26 560 0v100H0z" fill="url(#hillB)"/>
     </svg>
     <div class="stage-in">
       <div class="intro">

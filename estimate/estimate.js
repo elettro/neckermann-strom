@@ -33,7 +33,7 @@
 
   $("house").innerHTML =
     '<defs><radialGradient id="halo"><stop offset="0" stop-color="#ffd46b" stop-opacity=".8"/><stop offset="1" stop-color="#ffd46b" stop-opacity="0"/></radialGradient>' +
-    '<clipPath id="pane"><rect width="42" height="44"/></clipPath>' +
+    '<radialGradient id="sunpower"><stop offset=".3" stop-color="#ffc21a" stop-opacity=".95"/><stop offset="1" stop-color="#ffc21a" stop-opacity="0"/></radialGradient><clipPath id="pane"><rect width="42" height="44"/></clipPath>' +
     '<linearGradient id="rib" x1="0" x2="1"><stop offset="0" stop-color="#1f8a3c"/><stop offset="1" stop-color="#b4ea4e"/></linearGradient></defs>' +
     '<g class="for-house"><path class="cable" d="M-420 40C-250 110-120 20-20 60S70 150 141 158" stroke="url(#rib)" stroke-width="5"/><path class="cable pulse" d="M-420 40C-250 110-120 20-20 60S70 150 141 158" stroke="#f1ffd0" stroke-width="3"/></g>' +
     '<g class="for-flat"><path class="cable" d="M-420 40C-250 110-120 20-20 60S70 130 128 134" stroke="url(#rib)" stroke-width="5"/><path class="cable pulse" d="M-420 40C-250 110-120 20-20 60S70 130 128 134" stroke="#f1ffd0" stroke-width="3"/></g>' +
@@ -47,7 +47,7 @@
     /* flat */
     '<g class="for-flat">' +
       '<g class="thing" data-k="hotWater"><path class="trim" d="M290 14h12v30h-12z"/><g class="steam" fill="#e8f4ee"><circle cx="296" cy="8" r="6"/><circle cx="296" cy="8" r="8"/><circle cx="296" cy="8" r="7"/></g></g>' +
-      '<path d="M128 40h204v260H128z" fill="#1b5442"/><path class="roof" d="M120 30h220v12H120z"/>' +
+      '<path class="wall3" d="M128 40h204v260H128z"/><path class="roof" d="M120 30h220v12H120z"/>' +
       neighbour(146, 56, "#0a2f28") + neighbour(209, 56, "#8d8a55") + neighbour(272, 56, "#0a2f28") +
       '<path class="wall" d="M128 102h204v126H128z"/><path class="wall2" d="M128 99h204v4H128zM128 226h204v4H128z"/>' +
       win(146, 112, 2, 2) + win(209, 112, 4, 4) + win(272, 112, 3, 3) + win(146, 170, 0, 0) + win(272, 170, 1, 1) +
@@ -57,7 +57,7 @@
     '<path class="trim" d="M208 236h44v64h-44z"/><path d="M212 240h36v60h-36z" fill="#238515"/><path d="M217 246h26v16h-26z" fill="#ffd46b" opacity=".85"/><circle cx="242" cy="274" r="2" fill="#ffe9a8"/>' +
     '<g class="win living"><ellipse class="halo" cx="230" cy="190" rx="40" ry="40" fill="url(#halo)"/><path class="trim" d="M208 166h44v50h-44z"/><path class="glass" d="M212 170h17v46h-17zM231 170h17v46h-17z"/></g>' +
     '<path class="trim" d="M200 216h60v5h-60z"/><path d="M203 197h54M203 197v20M212 197v20M221 197v20M230 197v20M239 197v20M248 197v20M257 197v20" fill="none" stroke="#0a3427" stroke-width="2"/>' +
-    '<g class="thing" data-k="solar"><g class="ghost"><rect class="dash" x="201" y="197" width="58" height="24" rx="2"/>' + plus(230, 209) + '</g><g class="real"><path d="M199 196h62l3 26h-68z" fill="#123a6b" stroke="#c9d8e6" stroke-width="1.500"/><path d="M215 196l-2 26M230 196v26M245 196l2 26M198 209h64" stroke="#6f9cc9" stroke-width="1"/><path d="M203 199h9l-7 19h-6z" fill="#fff" opacity=".22"/></g><rect class="hit" x="197" y="192" width="66" height="36"/></g>' +
+    '<g class="thing" data-k="solar"><g class="ghost"><rect class="dash" x="201" y="197" width="58" height="24" rx="2"/>' + plus(230, 209) + '</g><g class="real"><g class="power"><ellipse class="aura" cx="230" cy="209" rx="66" ry="46" fill="url(#sunpower)"/><path d="M200 192l-26 -33"/><path d="M215 190l-13 -40"/><path d="M230 189l0 -42"/><path d="M245 190l13 -40"/><path d="M260 192l26 -33"/><path d="M264 208l42 -4"/><path d="M196 208l-42 -4"/><path d="M266 224l36 22"/><path d="M194 224l-36 22"/><path d="M218 227l-9 41"/><path d="M242 227l9 41"/></g><path class="cell" d="M199 196h62l3 26h-68z" stroke="#c9d8e6" stroke-width="1.500"/><path d="M215 196l-2 26M230 196v26M245 196l2 26M198 209h64" stroke="#6f9cc9" stroke-width="1"/><path d="M203 199h9l-7 19h-6z" fill="#fff" opacity=".22"/></g><rect class="hit" x="197" y="192" width="66" height="36"/></g>' +
     '<g class="thing" data-k="aircon"><g class="real"><path d="M274 219h38v14h-38z" fill="#f3f6f2" stroke="#8aa197"/><path class="flap" d="M279 230h28" stroke="#5f7a70" stroke-width="2.400" stroke-linecap="round"/><g class="air"><path d="M280 235c-5 5 5 9 0 14s5 9 0 14 4 7 1 11"/><path d="M289 235c-5 5 5 9 0 14s5 9 0 14 4 7 1 11"/><path d="M298 235c-5 5 5 9 0 14s5 9 0 14 4 7 1 11"/><path d="M307 235c-5 5 5 9 0 14s5 9 0 14 4 7 1 11"/></g></g></g>' +
     /* heat pump, house only */
     '<g class="thing for-house" data-k="heatPump"><g class="ghost"><rect class="dash" x="337" y="250" width="46" height="42" rx="4"/>' + plus(360, 271) + '</g><g class="real"><rect x="335" y="248" width="50" height="46" rx="4" fill="#eef3ee"/><path d="M339 294h8v5h-8zM373 294h8v5h-8z" fill="#5c7067"/><circle cx="356" cy="271" r="17" fill="#17382e"/><g class="fan" fill="#a9bdb3"><circle cx="356" cy="271" r="15" fill="none"/><path d="M356 271c-4-6-3-12 1-14 4 4 3 9-1 14zM356 271c7-1 12 3 12 8-6 2-10-2-12-8zM356 271c-3 6-9 9-13 6 1-6 7-8 13-6z"/></g><path d="M378 256v30" stroke="#a9bdb3" stroke-width="2"/></g><rect class="hit" x="332" y="240" width="58" height="56"/></g>' +
@@ -69,6 +69,28 @@
   var rnd = function () { s = s * 16807 % 2147483647; return s / 2147483647; };
   for (var i = 0; i < 130; i++) stars += '<circle cx="' + (rnd() * 1200).toFixed(1) + '" cy="' + (rnd() * 430).toFixed(1) + '" r="' + (0.5 + rnd() * 1.1).toFixed(2) + '" fill="#eaffd8" opacity="' + (0.25 + rnd() * 0.6).toFixed(2) + '"/>';
   $("sky").innerHTML = stars;
+
+  /* ---------- day and night ----------
+     One loop. Each stop: seconds, daylight (1 midday, 0 night), sun x and y in % of the sky.
+     The sun is below the hills whenever it jumps from right to left. */
+  var SKY = [
+    [0, 1, 80, 36], [14, 1, 86, 43], [34, 0, 95, 96], [34.1, 0, 5, 96],
+    [50, 0, 5, 96], [68, 1, 15, 40], [80, 1, 47, 35], [92, 1, 80, 36]
+  ];
+  var sun = $("sun"), lastDay = -1;
+  function skyAt(sec) {
+    sec %= SKY[SKY.length - 1][0];
+    var i = 1; while (SKY[i][0] < sec) i++;
+    var a = SKY[i - 1], b = SKY[i], x = (sec - a[0]) / (b[0] - a[0]);
+    var at = function (n, f) { return a[n] + (b[n] - a[n]) * f; };
+    var day = Math.round(at(1, x * x * (3 - 2 * x)) * 60) / 60;
+    if (day !== lastDay) { est.style.setProperty("--day", day.toFixed(3)); lastDay = day; }
+    var box = sun.parentNode;
+    sun.style.transform = "translate(" + (at(2, x) / 100 * box.clientWidth).toFixed(1) + "px," + (at(3, x) / 100 * box.clientHeight).toFixed(1) + "px)";
+  }
+  skyAt(0);
+  if (calm) addEventListener("resize", function () { skyAt(0); });
+  else { var skyStart = performance.now(); requestAnimationFrame(function tick(t) { skyAt(Math.max(0, t - skyStart) / 1000); requestAnimationFrame(tick); }); }
 
   /* ---------- tiles ---------- */
   var T = [
