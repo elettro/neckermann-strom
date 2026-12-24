@@ -2,7 +2,7 @@
 @font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(fonts/poppins-latin-700-normal.woff2) format("woff2")}
 body{background:#07382a}
 .site-header{position:relative}
-.est{--lit:0;--day:1;--cloud:0;--light:calc(var(--day)*(1 - var(--cloud)*.3));--shine:calc(var(--day)*(1 - var(--cloud)*.7));--ground:#07382a;--glow:#ffd46b;--cream:#fff6dc;--soft:#b9d6c8;--edge:#2b6a54;
+.est{--lit:0;--day:1;--cloud:0;--storm:0;--light:calc(var(--day)*(1 - var(--cloud)*.3 - var(--storm)*.3));--shine:calc(var(--day)*(1 - var(--cloud)*.7 - var(--storm)*.3));--ground:#07382a;--glow:#ffd46b;--cream:#fff6dc;--soft:#b9d6c8;--edge:#2b6a54;
   position:relative;overflow:hidden;background:var(--ground);color:var(--cream);font-family:Poppins,system-ui,sans-serif;font-weight:500;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 .est button,.est input,.sheet button{font:inherit;color:inherit}
 .est :focus-visible,.sheet :focus-visible{outline:3px solid #aee56b;outline-offset:3px}
@@ -25,11 +25,25 @@ body{background:#07382a}
 .day-sky,.dusk,.heaven{position:absolute;inset:0}
 .day-sky{background:linear-gradient(#0e5c90 0%,#1a75ab 36%,#59b1d6 66%,#c9ebee 90%);opacity:var(--day);transition:opacity .6s linear}
 .overcast{position:absolute;inset:0;background:linear-gradient(#44596a 0%,#587080 36%,#90a5ad 70%,#c3cfcf 92%);opacity:calc(var(--day)*var(--cloud)*.92);transition:opacity .6s linear}
+/* storm days: --storm goes 0 to 1 along with the clouds */
+.gloom{position:absolute;inset:0;background:linear-gradient(#1d2b36 0%,#2c3f4b 40%,#52666e 74%,#7c8f92 94%);opacity:calc(var(--day)*var(--storm)*.9);transition:opacity .6s linear}
+.rain{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:calc((var(--storm) - .25)*1.2);transition:opacity .6s linear;-webkit-mask-image:linear-gradient(transparent 16%,#000 34%,#000 86%,transparent);mask-image:linear-gradient(transparent 16%,#000 34%,#000 86%,transparent)}
+.rain i{position:absolute;inset:-180px -60px 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='180'%3E%3Cg stroke='%23dcecf2' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M20 12l-4 22M74 40l-4 22M104 96l-4 22M44 104l-4 22M12 140l-3 18M86 148l-3 18'/%3E%3C/g%3E%3C/svg%3E");opacity:.75;animation:rain .62s linear infinite}
+.rain i+i{background-size:84px 126px;opacity:.4;animation:rain2 .7s linear infinite}
+@keyframes rain{to{transform:translate(-33px,180px)}}
+@keyframes rain2{to{transform:translate(-23px,126px)}}
+/* two soft flickers every 12 seconds, well under the three-flashes-a-second safety limit */
+.lightning{position:absolute;inset:0;pointer-events:none;opacity:calc((var(--storm) - .5)*2)}
+.lightning i{position:absolute;inset:0;background:linear-gradient(#cfe0f5,rgba(207,224,245,.35) 70%,transparent);opacity:0;animation:flash 12s 3s linear infinite}
+.lightning svg{position:absolute;left:9%;top:34%;width:19%;max-width:104px;opacity:0;animation:bolt 12s 3s linear infinite}
+.lightning path{fill:#fff7c9}
+@keyframes flash{0%,100%{opacity:0}1%{opacity:.5}3%{opacity:.08}6%{opacity:.1}7%{opacity:.34}12%{opacity:0}}
+@keyframes bolt{0%{opacity:0}1%,3%{opacity:1}6%{opacity:.35}7%{opacity:.8}11%,100%{opacity:0}}
 /* --at is the cloudiness at which this cloud starts to show, so half-cloudy days get fewer clouds */
 .clouds{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .clouds svg{position:absolute;left:0;top:var(--y);width:var(--w);height:auto;opacity:calc((var(--cloud) - var(--at))*3.5);transition:opacity .6s linear;animation:drift var(--t) var(--d) linear infinite}
-.clouds path{fill:color-mix(in oklab,#eef4f5 calc(var(--day)*100%),#1c3d3a);transition:fill .6s linear}
-.clouds path+path{fill:color-mix(in oklab,#c3d0d6 calc(var(--day)*100%),#163330)}
+.clouds path{fill:color-mix(in oklab,color-mix(in oklab,#5b6c75 calc(var(--storm)*100%),#eef4f5) calc(var(--day)*100%),#1c3d3a);transition:fill .6s linear}
+.clouds path+path{fill:color-mix(in oklab,color-mix(in oklab,#42525b calc(var(--storm)*100%),#c3d0d6) calc(var(--day)*100%),#163330)}
 @keyframes drift{from{transform:translateX(-260px)}to{transform:translateX(calc(100vw + 60px))}}
 .dusk{background:linear-gradient(transparent 34%,rgba(240,138,75,.6) 66%,#ffc56e 88%);opacity:calc(var(--day)*(1 - var(--day))*3.4*(1 - var(--cloud)*.7));transition:opacity .6s linear}
 .sky,.comets{opacity:calc((1 - var(--day)*1.7)*(1 - var(--cloud)*.6));transition:opacity .6s linear}
@@ -202,4 +216,4 @@ body{background:#07382a}
   .sheet{margin:auto;border-radius:22px}
 }
 @media(max-width:350px){.cta{padding:0 12px;font-size:14px!important}.price strong{font-size:26px}.tile{padding:8px}.stepper{grid-template-columns:44px 1fr 44px}}
-@media(prefers-reduced-motion:reduce){.est *,.sheet{animation:none!important;transition:none!important}.air path{opacity:.8}.power path{stroke-dashoffset:-8}.clouds svg{transform:translateX(var(--x))}}
+@media(prefers-reduced-motion:reduce){.est *,.sheet{animation:none!important;transition:none!important}.air path{opacity:.8}.rain,.lightning{display:none}.power path{stroke-dashoffset:-8}.clouds svg{transform:translateX(var(--x))}}
